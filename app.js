@@ -26,16 +26,39 @@ addBookToLibrary("Dune", "Frank Herbert", 412, false);
 addBookToLibrary("Clean Code", "Robert C. Martin", 464, false);
 addBookToLibrary("The Name of the Wind", "Patrick Rothfuss", 662, true);
 
-console.log(myLibrary);
-
 const container = document.querySelector(".container");
 
 function display() {
   myLibrary.forEach((b) => {
     const card = document.createElement("div");
     card.className = "card";
-    card.textContent = b.title;
     container.appendChild(card);
+
+    const title = document.createElement("p");
+    title.className = "title";
+    title.textContent = b.title;
+
+    const author = document.createElement("p");
+    author.className = "author";
+    author.textContent = b.author;
+
+    const pages = document.createElement("p");
+    pages.className = "pages";
+    pages.textContent = `${b.pages} pages`;
+
+    const read = document.createElement("button");
+    if (b.read) {
+      read.className = "read";
+      read.textContent = "Read";
+    } else {
+      read.className = "not-read";
+      read.textContent = "Not Read";
+    }
+
+    card.appendChild(title);
+    card.appendChild(author);
+    card.appendChild(pages);
+    card.appendChild(read);
   });
 }
 
