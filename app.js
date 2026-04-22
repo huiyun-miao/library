@@ -38,6 +38,8 @@ function display() {
     title.className = "title";
     title.textContent = b.title;
 
+    const div = document.createElement("div");
+
     const author = document.createElement("p");
     author.className = "author";
     author.textContent = b.author;
@@ -55,9 +57,10 @@ function display() {
       read.textContent = "Not Read";
     }
 
+    div.appendChild(author);
+    div.appendChild(pages);
     card.appendChild(title);
-    card.appendChild(author);
-    card.appendChild(pages);
+    card.appendChild(div);
     card.appendChild(read);
   });
 }
