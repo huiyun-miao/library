@@ -23,12 +23,12 @@ button {
   border-style: none;
 }
 
-.add-book svg {
+#add-book svg {
   height: 13px;
   width: 13px;
 }
 
-.add-book {
+#add-book {
   display: flex;
   align-items: center;
   justify-content: center;

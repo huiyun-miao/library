@@ -13,7 +13,38 @@
   </head>
   <body>
     <h1>Library</h1>
-    <button class="add-book">
+
+    <dialog id="dialog">
+      <form method="dialog" id="book-info">
+        <div>
+          <label
+            >Title:
+            <input type="text" name="title" required />
+          </label>
+          <label
+            >Author:
+            <input type="text" name="author" required />
+          </label>
+          <label
+            >Pages:
+            <input type="text" name="pages" required />
+          </label>
+          <label
+            >Have you read it?
+            <select name="read">
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </label>
+        </div>
+        <div>
+          <button id="cancelBtn" type="button">Cancel</button>
+          <button id="submitBtn" type="submit">Submit</button>
+        </div>
+      </form>
+    </dialog>
+
+    <button id="add-book">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 5 14 14">
         <title>plus</title>
         <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" />

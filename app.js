@@ -28,41 +28,71 @@ addBookToLibrary("The Name of the Wind", "Patrick Rothfuss", 662, true);
 
 const container = document.querySelector(".container");
 
-function display() {
-  myLibrary.forEach((b) => {
-    const card = document.createElement("div");
-    card.className = "card";
-    container.appendChild(card);
+function display(b) {
+  const card = document.createElement("div");
+  card.className = "card";
+  container.appendChild(card);
 
-    const title = document.createElement("p");
-    title.className = "title";
-    title.textContent = b.title;
+  const title = document.createElement("p");
+  title.className = "title";
+  title.textContent = b.title;
 
-    const div = document.createElement("div");
+  const div = document.createElement("div");
 
-    const author = document.createElement("p");
-    author.className = "author";
-    author.textContent = b.author;
+  const author = document.createElement("p");
+  author.className = "author";
+  author.textContent = b.author;
 
-    const pages = document.createElement("p");
-    pages.className = "pages";
-    pages.textContent = `${b.pages} pages`;
+  const pages = document.createElement("p");
+  pages.className = "pages";
+  pages.textContent = `${b.pages} pages`;
 
-    const read = document.createElement("button");
-    if (b.read) {
-      read.className = "read";
-      read.textContent = "Read";
-    } else {
-      read.className = "not-read";
-      read.textContent = "Not Read";
-    }
+  const read = document.createElement("button");
+  if (b.read) {
+    read.className = "read";
+    read.textContent = "Read";
+  } else {
+    read.className = "not-read";
+    read.textContent = "Not Read";
+  }
 
-    div.appendChild(author);
-    div.appendChild(pages);
-    card.appendChild(title);
-    card.appendChild(div);
-    card.appendChild(read);
-  });
+  div.appendChild(author);
+  div.appendChild(pages);
+  card.appendChild(title);
+  card.appendChild(div);
+  card.appendChild(read);
 }
 
-display();
+myLibrary.forEach((b) => {
+  display(b);
+});
+
+const addBtn = document.getElementById("add-book");
+const form = document.getElementById("book-info");
+const cancelBtn = document.getElementById("cancelBtn");
+const submitBtn = document.getElementById("submitBtn");
+
+addBtn.addEventListener("click", () => {
+  dialog.showModal();
+});
+
+cancelBtn.addEventListener("click", () => {
+  form.reset();
+  dialog.close();
+});
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const formData = new FormData(form);
+  const title = formData.get("title");
+  const author = formData.get("author");
+  const pages = formData.get("pages");
+  const read = formData.get("read") === "yes";
+
+  addBookToLibrary(title, author, pages, read);
+  display(myLibrary[myLibrary.length - 1]);
+
+  form.reset();
+  dialog.close();
+});
