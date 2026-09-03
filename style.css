@@ -1,6 +1,7 @@
 * {
   margin: 0;
   padding: 0;
+  font-size: 14px;
 }
 
 body {
@@ -8,16 +9,16 @@ body {
 }
 
 h1 {
-  font-size: 36px;
+  font-size: 32px;
   text-align: center;
-  margin-top: 25px;
+  margin-top: 20px;
 }
 
 button {
-  width: 130px;
-  height: 45px;
+  width: 115px;
+  height: 35px;
   font-family: Roboto, sans-serif;
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 500;
   border-radius: 10px;
   border-style: none;
@@ -58,11 +59,11 @@ button:active {
   min-width: 250px;
   padding: 30px;
   display: grid;
-  grid-template-rows: 2fr 1fr 2fr;
+  grid-template-rows: 2fr 2fr 3fr;
 }
 
 .title {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -70,8 +71,11 @@ button:active {
   margin-bottom: 10px;
 }
 
-.card button {
-  margin-top: 50px;
+.card .buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
 }
 
 #dialog {
