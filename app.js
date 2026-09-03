@@ -51,13 +51,21 @@ function addBookCard(b) {
   pages.textContent = `${b.pages} pages`;
 
   const readBtn = document.createElement("button");
-  if (b.read) {
-    readBtn.className = "read";
-    readBtn.textContent = "Read";
-  } else {
-    readBtn.className = "not-read";
-    readBtn.textContent = "Not Read";
+
+  function renderReadBtn(readBtn) {
+    if (b.read) {
+      readBtn.textContent = "Read";
+    } else {
+      readBtn.textContent = "Not Read";
+    }
   }
+
+  renderReadBtn(readBtn);
+
+  readBtn.addEventListener("click", () => {
+    b.read = !b.read;
+    renderReadBtn(readBtn);
+  });
 
   const removeBtn = document.createElement("button");
   removeBtn.textContent = "Remove";
