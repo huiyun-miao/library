@@ -28,44 +28,46 @@ addBookToLibrary("The Name of the Wind", "Patrick Rothfuss", 662, true);
 
 const container = document.querySelector(".container");
 
-function display(b) {
-  const card = document.createElement("div");
-  card.className = "card";
-  container.appendChild(card);
+function display() {
+  container.textContent = "";
 
-  const title = document.createElement("p");
-  title.className = "title";
-  title.textContent = b.title;
+  myLibrary.forEach((b) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    container.appendChild(card);
 
-  const div = document.createElement("div");
+    const title = document.createElement("p");
+    title.className = "title";
+    title.textContent = b.title;
 
-  const author = document.createElement("p");
-  author.className = "author";
-  author.textContent = b.author;
+    const div = document.createElement("div");
 
-  const pages = document.createElement("p");
-  pages.className = "pages";
-  pages.textContent = `${b.pages} pages`;
+    const author = document.createElement("p");
+    author.className = "author";
+    author.textContent = b.author;
 
-  const read = document.createElement("button");
-  if (b.read) {
-    read.className = "read";
-    read.textContent = "Read";
-  } else {
-    read.className = "not-read";
-    read.textContent = "Not Read";
-  }
+    const pages = document.createElement("p");
+    pages.className = "pages";
+    pages.textContent = `${b.pages} pages`;
 
-  div.appendChild(author);
-  div.appendChild(pages);
-  card.appendChild(title);
-  card.appendChild(div);
-  card.appendChild(read);
+    const read = document.createElement("button");
+    if (b.read) {
+      read.className = "read";
+      read.textContent = "Read";
+    } else {
+      read.className = "not-read";
+      read.textContent = "Not Read";
+    }
+
+    div.appendChild(author);
+    div.appendChild(pages);
+    card.appendChild(title);
+    card.appendChild(div);
+    card.appendChild(read);
+  });
 }
 
-myLibrary.forEach((b) => {
-  display(b);
-});
+display();
 
 const addBtn = document.getElementById("add-book");
 const form = document.getElementById("book-info");
@@ -91,7 +93,7 @@ form.addEventListener("submit", (e) => {
   const read = formData.get("read") === "yes";
 
   addBookToLibrary(title, author, pages, read);
-  display(myLibrary[myLibrary.length - 1]);
+  display();
 
   form.reset();
   dialog.close();
