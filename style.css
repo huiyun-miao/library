@@ -21,6 +21,11 @@ button {
   font-weight: 500;
   border-radius: 10px;
   border-style: none;
+  cursor: pointer;
+}
+
+button:active {
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
 }
 
 #add-book svg {
@@ -67,4 +72,41 @@ button {
 
 .card button {
   margin-top: 50px;
+}
+
+#dialog {
+  padding: 50px;
+  margin: auto;
+  border-style: none;
+  border-radius: 10px;
+}
+
+#book-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#book-info div:nth-child(2) {
+  display: flex;
+  gap: 30px;
+}
+
+label,
+text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-weight: 500;
+}
+
+label {
+  margin-bottom: 30px;
+}
+
+input,
+select {
+  font-family: Roboto, sans-serif;
+  font-size: 16px;
+  padding: 5px;
 }
