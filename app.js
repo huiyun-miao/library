@@ -95,6 +95,7 @@ renderLibrary();
 
 const addBtn = document.getElementById("add-book");
 const form = document.getElementById("book-info");
+const dialog = document.getElementById("dialog");
 const cancelBtn = document.getElementById("cancelBtn");
 const submitBtn = document.getElementById("submitBtn");
 
